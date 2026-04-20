@@ -7,38 +7,78 @@ import { Testimonials } from "@/components/landing/Testimonials";
 import { FAQ } from "@/components/landing/FAQ";
 import { ComplianceFooter } from "@/components/landing/ComplianceFooter";
 import { TrackingPixel } from "@/components/landing/TrackingPixel";
+import { AdPixels } from "@/components/landing/AdPixels";
+import { Advertorial } from "@/components/landing/Advertorial";
+import { QuizFunnel } from "@/components/landing/QuizFunnel";
 import { cookies } from "next/headers";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-async function getPageConfig(slug: string): Promise<LandingPageConfig | null> {
+interface PageData {
+  config: LandingPageConfig;
+  template: string;
+}
+
+async function getPageData(slug: string): Promise<PageData | null> {
   const { data } = await supabaseAdmin
     .from("landing_pages")
-    .select("config")
+    .select("config, template")
     .eq("slug", slug)
     .eq("status", "active")
     .single();
 
   if (!data) return null;
-  return { ...DEFAULT_CONFIG, ...data.config } as LandingPageConfig;
+  return {
+    config: { ...DEFAULT_CONFIG, ...data.config } as LandingPageConfig,
+    template: data.template || "default",
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const config = await getPageConfig(slug);
+  const page = await getPageData(slug);
   return {
-    title: config?.headline || "Health Solutions",
-    description: config?.subheadline || "",
+    title: page?.config.headline || "Health Solutions",
+    description: page?.config.subheadline || "",
   };
+}
+
+function DirectResponseTemplate({ config }: { config: LandingPageConfig }) {
+  return (
+    <>
+      <Hero config={config} />
+      <Features config={config} />
+      <Testimonials config={config} />
+      <FAQ config={config} />
+    </>
+  );
+}
+
+function AdvertorialTemplate({ config }: { config: LandingPageConfig }) {
+  return (
+    <>
+      <Advertorial config={config} />
+      <Testimonials config={config} />
+    </>
+  );
+}
+
+function QuizTemplate({ config }: { config: LandingPageConfig }) {
+  return (
+    <>
+      <QuizFunnel config={config} />
+      <Testimonials config={config} />
+    </>
+  );
 }
 
 export default async function LandingPage({ params }: Props) {
   const { slug } = await params;
-  const config = await getPageConfig(slug);
+  const page = await getPageData(slug);
 
-  if (!config) {
+  if (!page) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="text-gray-500">Page not found</p>
@@ -46,6 +86,7 @@ export default async function LandingPage({ params }: Props) {
     );
   }
 
+  const { config, template } = page;
   const cookieStore = await cookies();
   const clickId = cookieStore.get("_cid")?.value;
 
@@ -54,11 +95,13 @@ export default async function LandingPage({ params }: Props) {
       className="min-h-screen"
       style={{ backgroundColor: config.backgroundColor || "#ffffff" }}
     >
-      <Hero config={config} />
-      <Features config={config} />
-      <Testimonials config={config} />
-      <FAQ config={config} />
+      {template === "advertorial" && <AdvertorialTemplate config={config} />}
+      {template === "quiz" && <QuizTemplate config={config} />}
+      {(template === "default" || (template !== "advertorial" && template !== "quiz")) && (
+        <DirectResponseTemplate config={config} />
+      )}
       <ComplianceFooter config={config} />
+      <AdPixels pixels={config.adPixels} event="PageView" />
       <TrackingPixel clickId={clickId} pageSlug={slug} />
     </main>
   );

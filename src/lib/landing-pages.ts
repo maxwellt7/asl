@@ -16,6 +16,36 @@ export interface LandingPageConfig {
   complianceText?: string;
   brandColor?: string;
   backgroundColor?: string;
+  advertorial?: AdvertorialConfig;
+  quiz?: QuizConfig;
+  adPixels?: AdPixelConfig;
+}
+
+export interface AdvertorialConfig {
+  publisherName: string;
+  publishDate: string;
+  articleBody: Array<{
+    type: "paragraph" | "subheading" | "callout" | "image";
+    content: string;
+  }>;
+  inlineCta?: { text: string; url: string };
+}
+
+export interface QuizConfig {
+  questions: Array<{
+    id: string;
+    question: string;
+    options: Array<{ label: string; value: string }>;
+  }>;
+  resultHeadline: string;
+  resultBody: string;
+}
+
+export interface AdPixelConfig {
+  metaPixelId?: string;
+  googleAdsId?: string;
+  googleAnalyticsId?: string;
+  taboolaAccountId?: string;
 }
 
 export interface LandingPage {
