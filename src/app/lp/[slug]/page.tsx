@@ -2,8 +2,12 @@ import { Metadata } from "next";
 import { supabaseAdmin } from "@/lib/supabase";
 import { LandingPageConfig, DEFAULT_CONFIG } from "@/lib/landing-pages";
 import { Hero } from "@/components/landing/Hero";
+import { StatsBar } from "@/components/landing/StatsBar";
+import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Features } from "@/components/landing/Features";
+import { DoctorSection } from "@/components/landing/DoctorSection";
 import { Testimonials } from "@/components/landing/Testimonials";
+import { SecondaryCta } from "@/components/landing/SecondaryCta";
 import { FAQ } from "@/components/landing/FAQ";
 import { ComplianceFooter } from "@/components/landing/ComplianceFooter";
 import { TrackingPixel } from "@/components/landing/TrackingPixel";
@@ -49,8 +53,12 @@ function DirectResponseTemplate({ config }: { config: LandingPageConfig }) {
   return (
     <>
       <Hero config={config} />
+      <StatsBar config={config} />
+      <HowItWorks config={config} />
       <Features config={config} />
+      <DoctorSection config={config} />
       <Testimonials config={config} />
+      <SecondaryCta config={config} />
       <FAQ config={config} />
     </>
   );

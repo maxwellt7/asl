@@ -6,7 +6,7 @@ function StarRating({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          className={`h-5 w-5 ${i < rating ? "text-yellow-400" : "text-gray-200"}`}
+          className={`h-5 w-5 ${i < rating ? "text-amber-400" : "text-gray-200"}`}
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -17,30 +17,84 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+function VerifiedBadge() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700 ring-1 ring-green-200">
+      <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+      Verified Patient
+    </span>
+  );
+}
+
+function AvatarInitial({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2);
+
+  const colors = [
+    "bg-blue-500",
+    "bg-emerald-500",
+    "bg-violet-500",
+    "bg-amber-500",
+    "bg-rose-500",
+    "bg-cyan-500",
+  ];
+  const color = colors[name.length % colors.length];
+
+  return (
+    <div className={`flex h-12 w-12 items-center justify-center rounded-full ${color} text-sm font-bold text-white`}>
+      {initials}
+    </div>
+  );
+}
+
 export function Testimonials({ config }: { config: LandingPageConfig }) {
   if (!config.testimonials?.length) return null;
 
   return (
-    <section className="px-4 py-16 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-3xl font-bold tracking-tight text-gray-900">
-          What Our Patients Say
-        </h2>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2">
+    <section className="bg-gray-50 px-4 py-16 sm:px-6 lg:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            Real Stories From Real Patients
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Join thousands of patients who've transformed their healthcare experience
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {config.testimonials.map((testimonial, i) => (
             <div
               key={i}
-              className="rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-200"
+              className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md"
             >
-              {testimonial.rating && (
-                <StarRating rating={testimonial.rating} />
-              )}
-              <p className="mt-4 text-gray-700 italic">
+              <div className="flex items-start justify-between">
+                {testimonial.rating && <StarRating rating={testimonial.rating} />}
+                {testimonial.verified && <VerifiedBadge />}
+              </div>
+
+              <blockquote className="mt-5 text-gray-700 leading-relaxed">
                 &ldquo;{testimonial.text}&rdquo;
-              </p>
-              <p className="mt-4 font-semibold text-gray-900">
-                {testimonial.name}
-              </p>
+              </blockquote>
+
+              <div className="mt-6 flex items-center gap-4 border-t border-gray-100 pt-6">
+                <AvatarInitial name={testimonial.name} />
+                <div>
+                  <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                  <div className="flex flex-wrap items-center gap-x-2 text-sm text-gray-500">
+                    {testimonial.condition && <span>{testimonial.condition}</span>}
+                    {testimonial.condition && testimonial.location && (
+                      <span className="text-gray-300">&bull;</span>
+                    )}
+                    {testimonial.location && <span>{testimonial.location}</span>}
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
         </div>
