@@ -10,6 +10,7 @@ import { Testimonials } from "@/components/landing/Testimonials";
 import { SecondaryCta } from "@/components/landing/SecondaryCta";
 import { FAQ } from "@/components/landing/FAQ";
 import { ComplianceFooter } from "@/components/landing/ComplianceFooter";
+import { BrandHeader } from "@/components/landing/BrandHeader";
 import { TrackingPixel } from "@/components/landing/TrackingPixel";
 import { AdPixels } from "@/components/landing/AdPixels";
 import { Advertorial } from "@/components/landing/Advertorial";
@@ -103,6 +104,7 @@ export default async function LandingPage({ params }: Props) {
       className="min-h-screen"
       style={{ backgroundColor: config.backgroundColor || "#ffffff" }}
     >
+      <BrandHeader config={config} />
       {template === "advertorial" && <AdvertorialTemplate config={config} />}
       {template === "quiz" && <QuizTemplate config={config} />}
       {(template === "default" || (template !== "advertorial" && template !== "quiz")) && (

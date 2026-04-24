@@ -1,6 +1,9 @@
 import { LandingPageConfig } from "@/lib/landing-pages";
 
 export function ComplianceFooter({ config }: { config: LandingPageConfig }) {
+  const brandName = config.brandName || "Refills Health";
+  const logoUrl = config.brandLogoUrl;
+
   return (
     <footer className="border-t border-gray-200 bg-gray-50 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-4xl">
@@ -15,13 +18,60 @@ export function ComplianceFooter({ config }: { config: LandingPageConfig }) {
           </div>
         )}
 
+        {config.disclaimers && config.disclaimers.length > 0 && (
+          <div className="mb-6 space-y-2">
+            {config.disclaimers.map((disclaimer, i) => (
+              <p key={i} className="text-center text-xs leading-5 text-gray-500">
+                {disclaimer}
+              </p>
+            ))}
+          </div>
+        )}
+
         {config.complianceText && (
           <p className="text-center text-xs leading-5 text-gray-400">
             {config.complianceText}
           </p>
         )}
+
+        <div className="mt-8 flex flex-col items-center gap-6 border-t border-gray-200 pt-8 sm:flex-row sm:justify-between">
+          <div className="flex items-center gap-3">
+            {logoUrl && (
+              <div className="flex h-10 w-auto items-center rounded bg-gray-800 px-3 py-1.5">
+                <img
+                  src={logoUrl}
+                  alt={brandName}
+                  className="h-6 w-auto"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <span className="text-sm font-medium text-gray-600">
+              {brandName}
+            </span>
+          </div>
+
+          {config.legitScriptBadge && (
+            <a
+              href={config.legitScriptBadge.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-80"
+            >
+              <img
+                src={config.legitScriptBadge.imageUrl}
+                srcSet={config.legitScriptBadge.imageSrcset}
+                sizes="120px"
+                alt={config.legitScriptBadge.altText}
+                className="h-12 w-auto"
+                loading="lazy"
+              />
+            </a>
+          )}
+        </div>
+
         <p className="mt-6 text-center text-xs text-gray-400">
-          &copy; {new Date().getFullYear()} All rights reserved.
+          &copy; {new Date().getFullYear()} {brandName}. All rights reserved.
         </p>
       </div>
     </footer>

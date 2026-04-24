@@ -42,6 +42,15 @@ export interface LandingPageConfig {
   };
   urgencyText?: string;
   satisfactionGuarantee?: string;
+  brandName?: string;
+  brandLogoUrl?: string;
+  disclaimers?: string[];
+  legitScriptBadge?: {
+    url: string;
+    imageUrl: string;
+    imageSrcset?: string;
+    altText: string;
+  };
   howItWorks?: Array<{
     step: string;
     title: string;
@@ -254,5 +263,20 @@ export const DEFAULT_CONFIG: LandingPageConfig = {
   secondaryCta: {
     text: "Start My Free Assessment",
     subtext: "Join 2M+ patients who\u2019ve taken control of their health",
+  },
+  brandName: "Refills Health",
+  brandLogoUrl:
+    "https://cdn.prod.website-files.com/683079b098a24bdd710a41e6/683079b098a24bdd710a451f_Refills-White.svg",
+  disclaimers: [
+    "Compounded drug products are not approved or evaluated for safety, effectiveness, or quality by the FDA. Prescription required.",
+    "Refills Health is not a medical services provider. We serve as a technology platform that connects users with independent, licensed clinicians.",
+  ],
+  legitScriptBadge: {
+    url: "https://www.legitscript.com/certification/website-certification-status/",
+    imageUrl:
+      "https://cdn.prod.website-files.com/683079b098a24bdd710a41e6/683079b098a24bdd710a45a7_Legit-Script.png",
+    imageSrcset:
+      "https://cdn.prod.website-files.com/683079b098a24bdd710a41e6/683079b098a24bdd710a45a7_Legit-Script-p-500.png 500w",
+    altText: "LegitScript certified online pharmacy",
   },
 };
